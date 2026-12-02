@@ -42,3 +42,38 @@ def borrow_item(items):
         return True
 
     return False
+
+
+def return_item(items):
+    serial = input("Serial number: ")
+    item = find_item(items, serial)
+
+    if item is None:
+        print("Equipment not found.")
+        return False
+
+    if item.return_item():
+        print("Returned successfully.")
+        return True
+
+    print("Already available.")
+    return False
+
+
+def overdue_items(items):
+    today = date.today()
+    found = False
+
+    for item in items:
+        if not item.is_available():
+            loan = item.get_loan_info()
+            deadline = datetime.strptime(loan[3], "%Y-%m-%d").date()
+
+            if deadline < today:
+                print(item.get_details())
+                print("Student:", loan[0])
+                print("Deadline:", loan[3])
+                found = True
+
+    if not found:
+        print("No overdue loans.")
