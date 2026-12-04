@@ -1,3 +1,4 @@
+
 from datetime import date, datetime
 
 
@@ -9,7 +10,7 @@ def find_item(items, serial):
 
 
 def borrow_item(items):
-    serial = input("Serial number: ")
+    serial = input("Serial number: ").strip()
     item = find_item(items, serial)
 
     if item is None:
@@ -20,10 +21,14 @@ def borrow_item(items):
         print("Already borrowed.")
         return False
 
-    student = input("Student identity: ")
-    address = input("Student address: ")
-    borrow_date = input("Borrow date (YYYY-MM-DD): ")
-    deadline = input("Deadline (YYYY-MM-DD): ")
+    student = input("Student identity: ").strip()
+    address = input("Student address: ").strip()
+    borrow_date = input("Borrow date (YYYY-MM-DD): ").strip()
+    deadline = input("Deadline (YYYY-MM-DD): ").strip()
+
+    if student == "" or address == "":
+        print("Student details cannot be empty.")
+        return False
 
     try:
         start = datetime.strptime(borrow_date, "%Y-%m-%d").date()
@@ -34,7 +39,7 @@ def borrow_item(items):
             return False
 
     except ValueError:
-        print("Invalid date format.")
+        print("Invalid date format. Use YYYY-MM-DD.")
         return False
 
     if item.borrow(student, address, borrow_date, deadline):
@@ -45,7 +50,7 @@ def borrow_item(items):
 
 
 def return_item(items):
-    serial = input("Serial number: ")
+    serial = input("Serial number: ").strip()
     item = find_item(items, serial)
 
     if item is None:

@@ -1,3 +1,4 @@
+
 from equipment import Laptop, Printer
 from loan import borrow_item, return_item, find_item, overdue_items
 from storage import save_data, load_data
@@ -19,7 +20,7 @@ def add_item():
 
     print("1. Laptop")
     print("2. Printer")
-    choice = input("Type: ")
+    choice = input("Type: ").strip()
 
     if choice == "1":
         item = Laptop(serial, name)
@@ -43,8 +44,8 @@ def view_items():
         print(item.get_details())
 
 
-        def search_item():
-    search = input("Enter serial number or name: ").lower()
+def search_item():
+    search = input("Enter serial number or name: ").strip().lower()
     found = False
 
     for item in items:
@@ -57,7 +58,7 @@ def view_items():
 
 
 def update_item():
-    serial = input("Serial number: ")
+    serial = input("Serial number: ").strip()
     item = find_item(items, serial)
 
     if item is None:
@@ -86,7 +87,7 @@ while True:
     print("7. Overdue loans")
     print("8. Exit")
 
-    choice = input("Choice: ")
+    choice = input("Choice: ").strip()
 
     if choice == "1":
         add_item()
