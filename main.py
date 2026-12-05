@@ -46,6 +46,11 @@ def view_items():
 
 def search_item():
     search = input("Enter serial number or name: ").strip().lower()
+
+    if search == "":
+        print("Please enter a serial number or name.")
+        return
+
     found = False
 
     for item in items:
@@ -63,6 +68,10 @@ def update_item():
 
     if item is None:
         print("Equipment not found.")
+        return
+
+    if not item.is_available():
+        print("Cannot update borrowed equipment.")
         return
 
     name = input("New equipment name: ").strip()
