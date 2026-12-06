@@ -1,4 +1,3 @@
-
 from datetime import date, datetime
 
 
@@ -46,6 +45,7 @@ def borrow_item(items):
         print("Borrowed successfully.")
         return True
 
+    print("Could not borrow equipment. Check the information entered.")
     return False
 
 
@@ -72,7 +72,12 @@ def overdue_items(items):
     for item in items:
         if not item.is_available():
             loan = item.get_loan_info()
-            deadline = datetime.strptime(loan[3], "%Y-%m-%d").date()
+
+            try:
+                deadline = datetime.strptime(loan[3], "%Y-%m-%d").date()
+            except (ValueError, TypeError):
+                print("Invalid saved deadline for:", item.get_serial())
+                continue
 
             if deadline < today:
                 print(item.get_details())
@@ -82,3 +87,4 @@ def overdue_items(items):
 
     if not found:
         print("No overdue loans.")
+

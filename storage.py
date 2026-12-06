@@ -1,33 +1,27 @@
-# Import CSV tools and equipment classes
 import csv
 from equipment import Laptop, Printer
 
-# CSV file used to store equipment
+
 file_name = "equipment.csv"
 
 
-# Save equipment to the CSV file
 def save_data(items):
     with open(file_name, "w", newline="") as file:
         writer = csv.writer(file)
 
-        # Save each equipment item
         for item in items:
             loan = item.get_loan_info()
 
-            # Get availability status
             if item.is_available():
                 status = "Available"
             else:
                 status = "Borrowed"
 
-            # Get equipment type
             if isinstance(item, Laptop):
                 kind = "Laptop"
             else:
                 kind = "Printer"
 
-            # Write data to the file
             writer.writerow([
                 item.get_serial(),
                 item.get_name(),
@@ -40,7 +34,6 @@ def save_data(items):
             ])
 
 
-# Load equipment from the CSV file
 def load_data():
     items = []
 
@@ -48,7 +41,6 @@ def load_data():
         with open(file_name, "r", newline="") as file:
             reader = csv.reader(file)
 
-            # Read each saved row
             for row in reader:
                 if len(row) != 8:
                     continue
@@ -58,21 +50,26 @@ def load_data():
                 kind = row[2]
                 status = row[3]
 
-                # Create the correct equipment object
-                if kind == "Laptop":
-                    item = Laptop(serial, name)
-                elif kind == "Printer":
-                    item = Printer(serial, name)
-                else:
+                if status not in ("Available", "Borrowed"):
                     continue
 
-                # Restore loan information
+                try:
+                    if kind == "Laptop":
+                        item = Laptop(serial, name)
+                    elif kind == "Printer":
+                        item = Printer(serial, name)
+                    else:
+                        continue
+
+                except ValueError:
+                    continue
+
                 if status == "Borrowed":
-                    item.set_loan_info(row[4], row[5], row[6], row[7])
+                    if not item.set_loan_info(row[4], row[5], row[6], row[7]):
+                        continue
 
                 items.append(item)
 
-    # Start with an empty list if file does not exist
     except FileNotFoundError:
         print("No saved data. Starting with an empty list.")
 

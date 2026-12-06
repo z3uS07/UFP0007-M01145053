@@ -1,4 +1,3 @@
-
 from equipment import Laptop, Printer
 from loan import borrow_item, return_item, find_item, overdue_items
 from storage import save_data, load_data
